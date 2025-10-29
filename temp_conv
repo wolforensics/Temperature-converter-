@@ -1,0 +1,46 @@
+def main():
+    while True:
+      user_input = input("Please enter the temperature and its unit (or type 'done' to exit): ").upper().strip()
+      if user_input == "DONE":
+          print("Exiting program.")
+          break
+
+      unit = user_input[-1]
+      if unit not in ["C", "F"]:
+          print("Invalid Input. Please specify the unit (C or F) or type 'done' to exit.")
+          continue
+
+      try:
+          value = user_input[:-1]
+          value = float(value)
+      except ValueError:
+          print("Invalid input. Please use numbers for the temperature value.")
+          continue
+
+      print(convert(value,unit))
+
+      while True:
+          ctd = input("Do you wish to convert another temperature?(y/n): ").lower().strip()
+          if ctd not in ["y", "n"]:
+              print("Invalid input. Please only type y or n.")
+              continue
+          if ctd == "y":
+              break
+
+          elif ctd == "n":
+              print("Exiting program.")
+              return
+
+
+def convert(value, unit):
+
+      if unit == "C":
+        r1 = (value * 1.8) + 32
+        return f"{value:.2f}°{unit} is {r1:.2f}°F"
+
+      elif unit == "F":
+        r2 = (value - 32) / 1.8
+        return f"{value:.2f}°{unit} is {r2:.2f}°C"
+
+if __name__ == "__main__":
+    main()
