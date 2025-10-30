@@ -1,0 +1,14 @@
+def main():
+    user_input = input("What do you wish to convert (C or F)?: ").upper()
+    temp = input("What's the temperature value?: ")
+    if user_input == "C":
+       r1 = (float(temp) * 1.8) + 32
+       print(f"{temp}°{user_input} is {r1}°F.")
+    elif user_input == "F":
+        r2 = (float(temp) - 32) / 1.8
+        print(f"{temp}°{user_input} is {r2}°C.")
+
+    else:
+        print("Invalid input.")
+
+main()
